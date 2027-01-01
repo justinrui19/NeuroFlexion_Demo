@@ -1,0 +1,24 @@
+{
+ "people": 14,
+ "trials": 1970,
+ "votes": {
+  "2": {
+   "grasps_detected": 0.443,
+   "rests_kept": 0.864,
+   "balanced": 0.653,
+   "false_grasps_per_min": 3.5
+  },
+  "3": {
+   "grasps_detected": 0.263,
+   "rests_kept": 0.939,
+   "balanced": 0.601,
+   "false_grasps_per_min": 2.16
+  },
+  "4": {
+   "grasps_detected": 0.11,
+   "rests_kept": 0.978,
+   "balanced": 0.544,
+   "false_grasps_per_min": 1.17
+  }
+ }
+}

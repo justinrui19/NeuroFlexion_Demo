@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroFlexion</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="word">NeuroFlexion</span>
+    </div>
+
+    <nav class="segmented" role="tablist" aria-label="Signal stage">
+      <span class="thumb" aria-hidden="true"></span>
+      <button role="tab" data-stage="raw">Raw</button>
+      <button role="tab" data-stage="bandpass">Band-pass</button>
+      <button role="tab" data-stage="notch">Notch</button>
+      <button role="tab" data-stage="car" aria-selected="true">CAR</button>
+    </nav>
+
+    <div class="status">
+      <span class="pill" id="pill-eeg"><i class="dot"></i><span id="eeg-name">EPOC X</span><b id="eeg-meta">Searching…</b></span>
+      <span class="pill" id="pill-glove"><i class="dot"></i><span>Glove</span><b id="glove-meta">Searching…</b></span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card traces" aria-label="EEG channels">
+      <div class="card-head">
+        <h2 id="stage-title">Common average reference</h2>
+        <p id="stage-sub" class="sub">1–40 Hz Butterworth · 60 Hz notch · CAR</p>
+        <span class="scale" id="scale-label">±30 µV</span>
+      </div>
+      <canvas id="eeg"></canvas>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <div class="card-head">
+          <h2>Sensorimotor map</h2>
+          <p class="sub">8–30 Hz power vs rest</p>
+        </div>
+        <canvas id="head"></canvas>
+        <div class="legend">
+          <span>ERD</span><i class="ramp"></i><span>ERS</span>
+          <b id="fc5-erd" class="num">FC5 —</b>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2>FC5 spectrum</h2>
+          <p class="sub">Welch · 2 s · solid now, dashed rest</p>
+        </div>
+        <canvas id="psd"></canvas>
+      </section>
+    </aside>
+
+    <section class="card strip" aria-label="Deviation from rest">
+      <div class="card-head">
+        <h2>Deviation from rest</h2>
+        <p class="sub">Mahalanobis distance · CSP log-variance (k = 6)</p>
+        <b class="num big" id="dev-now">—</b>
+      </div>
+      <canvas id="dev"></canvas>
+    </section>
+
+    <section class="card strip" aria-label="Decoder">
+      <div class="card-head">
+        <h2>Decoder</h2>
+        <p class="sub" id="dec-sub">EEGNet · 3 s window · 0.5 s hop · τ 0.65 · N 2</p>
+        <b class="num big" id="p-now">—</b>
+      </div>
+      <canvas id="dec"></canvas>
+    </section>
+
+    <section class="card state" aria-live="polite">
+      <div class="state-top">
+        <div class="state-pill" id="state" data-state="rest"><span id="state-text">Rest</span></div>
+        <svg class="hand" id="hand" viewBox="0 0 120 120" aria-label="Glove valves">
+          <g class="palm"><rect x="28" y="62" width="58" height="46" rx="14"/></g>
+          <g class="finger" data-f="thumb" style="--x:20px;--y:78px"><rect x="12" y="58" width="14" height="34" rx="7"/></g>
+          <g class="finger" data-f="index" style="--x:37px;--y:64px"><rect x="30" y="16" width="14" height="48" rx="7"/></g>
+          <g class="finger" data-f="middle" style="--x:52px;--y:64px"><rect x="45" y="10" width="14" height="54" rx="7"/></g>
+          <g class="finger" data-f="ring" style="--x:67px;--y:64px"><rect x="60" y="14" width="14" height="50" rx="7"/></g>
+          <g class="finger" data-f="pinky" style="--x:81px;--y:66px"><rect x="75" y="24" width="12" height="42" rx="6"/></g>
+        </svg>
+      </div>
+      <dl class="lat">
+        <div><dt>Preprocess</dt><dd id="lat-pre">—</dd></div>
+        <div><dt>Inference</dt><dd id="lat-inf">—</dd></div>
+        <div><dt>Link RTT</dt><dd id="lat-rtt">—</dd></div>
+        <div><dt>Onset → decode</dt><dd id="lat-det">—</dd></div>
+      </dl>
+      <dl class="metrics" id="metrics">
+        <div><dt>Trials correct</dt><dd id="m-acc">—</dd></div>
+        <div><dt>κ</dt><dd id="m-kappa">—</dd></div>
+        <div><dt>ITR</dt><dd id="m-itr">—</dd></div>
+        <div><dt>False / min</dt><dd id="m-fa">—</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Event log">
+    <div class="drawer-head"><h2>Events</h2><span class="sub">L to close</span></div>
+    <ol id="log"></ol>
+  </aside>
+
+  <section class="cue" id="cue" aria-live="assertive" hidden>
+    <p class="cue-sub" id="cue-sub"></p>
+    <h1 id="cue-text"></h1>
+    <div class="cue-bar"><i id="cue-bar"></i></div>
+    <dl class="cue-result" id="cue-result" hidden></dl>
+    <p class="cue-foot" id="cue-foot"></p>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

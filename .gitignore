@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+logs/
+data/physionet/
+data/cache/
+data/sessions/
+neuroflexion/weights/personal/
+.DS_Store
